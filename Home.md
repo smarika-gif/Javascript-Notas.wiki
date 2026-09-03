@@ -1,16 +1,6 @@
-Welcome to the Javascript-Notas wiki!
-
-A Symbol is a special type of value in JavaScript that is always unique and cannot be changed. It's often used to create unique labels or identifiers for properties:
-
-```Symbol('mySymbol'); ```
-
-BigInt is used for very large numbers that exceed the limit of the Number type:
-1234567890123456789012345678901234567890n;
-In this example, we create a BigInt by adding n at the end of a very large number.
+The ternary operator is a compact way to write simple if/else statements. It has three parts: a condition, a result if the condition is true, and a result if it is false. Here's the basic syntax: condition ? expressionIfTrue : expressionIfFalse;
 
 ```
-const name = "Alice";
-const greeting = `Hello, ${name}!`;
-
-console.log(greeting);
+const temperature = 30;
+const weather = temperature > 25 ?'sunny' : 'cool'
 ```
