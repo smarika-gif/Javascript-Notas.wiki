@@ -1,4 +1,4 @@
-### Welcome to the javascriptNotas wiki!
+### JavascriptNotas Wiki!
 
 A Symbol is a special type of value in JavaScript that is always unique and cannot be changed. It's often used to create unique labels or identifiers for properties:
 ```javascript
@@ -42,8 +42,63 @@ const weather = temperature > 25 ?'sunny' : 'cool'
 
 ### What is the Math Object in JavaScript, and What are some common methods?
 * Math.random(): method generates a random floating-point number between 0(inclusive) and 1(exclusive). This means the possible output can be 0, but it will never actually reach 1.
+Formula:
+```javascript
+const randomNumber = Math.floor(Math.random() * 5) + 1;
+```
+
 * Math.min() and Math.max():  both take a set of numbers and return the minimum and maximum value, respectively.
-* If you wanted to round numbers up or down to the nearest whole integer, you could use the Math.ceil() and Math.floor() methods.
+* If you wanted to round numbers up or down to the nearest whole integer, you could use the Math.ceil()[only rounds numbers up] and Math.floor()[only rounds numbers down] methods.
 * Math.round(): is the hybrid of Math.ceil() and Math.floor(). It rounds a number to its nearest integer, taking the decimal point into account.
 * Math.trunc(): removes the decimal part of a number, returing only the integer portion, without rounding.
 * If you need to get the square root or cube root of a number, you can use the Math.sqrt() and Math.cbrt() methods respectively.
+
+### NaN = Not a Number
+Example:
+```javascript
+let result = 0/0;
+console.log(result);
+```
+Resut: NaN
+
+In this case, dividing zero by zero is mathematically undefined, so JavaScript returns NaN. One peculiar property of NaN is that its not equal anything, including itself:
+```javascript
+console.log(NaN === NaN);
+```
+Result: false
+
+The is **NaN()** function property is used to determine whether a value is NaN or not. However, its important to understand how isNaN() works, as it can sometimes produce unexpected results. Here's how isNaN() behaves:
+
+```javascript
+console.log(isNaN(Nan));            //true
+console.log(isNaN(underfined));     //true
+console.log(isNaN({}));             //true
+
+console.log(isNaN(true));           //false
+console.log(isNaN(null));           //false
+console.log(isNaN(37));             //false
+
+console.log(isNaN("37"));           //false: "37" is converted to 37
+console.log(isNaN("37.37"));        //false: "37.37" is converted to 37
+console.log(isNaN(""));             // false: empty string is converted to 0
+console.log(isNaN(" "));            //false: string with a space is converted to 0
+console.log(isNaN("blabla"));       //true: "blabla" is not a number
+```
+### parseFloat() and parseInt() Methods
+
+**parseFloat()**: This method parses a string argument and returns a floating-point number. It's designed to extract a number from the beginning of a string, even if the string contains non-numeric characters later on. Here's how parseFloat() works:
+
+```javascript     
+                                       //Results
+console.log(parseFloat("3.14"));       // 3.14
+console.log(parseFloat("3.14 abc"));   // 3.14
+console.log(parseFloat("3.14.5"));     // 3.14
+console.log(parseFloat("abc 3.14"));   // NaN
+```
+**parseInt()**: stops parsing at the first non-digit it encounters. Foor floating-point numbers, it returns only the integer part. If it can't find a valid integer at the start of the string, it returns NaN.
+
+* Both methods ignore leading whitespace.
+* They handle plus and minus sign at the beginning of the string.
+
+
+
