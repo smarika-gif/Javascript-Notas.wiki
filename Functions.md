@@ -63,4 +63,4 @@ console.log(blockVar); // "I'm in a block"
 }
 console.log(blockVar); // This will throw an error
 ```
-      
+In this example, _blockVar_ is only accessible within the _if_ block. Trying to access it outside the block will result in an error. 
