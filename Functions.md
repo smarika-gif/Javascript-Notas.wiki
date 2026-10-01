@@ -64,3 +64,22 @@ console.log(blockVar); // "I'm in a block"
 console.log(blockVar); // This will throw an error
 ```
 In this example, _blockVar_ is only accessible within the _if_ block. Trying to access it outside the block will result in an error. 
+
+**Building a Card Counting Assistant**
+```javascript
+let count = 0;
+function cardCounter(card){
+ if (card >= 2 && card <= 6) {
+  count++;
+}
+else if (card === 10 || card === "J" || card === "Q" || card === "K" || card === "A") {
+  count--;
+}
+if (count > 0){
+  return count + " Bet";
+}
+else {
+   return count + " Hold";
+}
+}
+```
